@@ -1,6 +1,8 @@
-﻿# M3 Dot Visualizer — Windows WASAPI Loopback HTTP Bridge (127.0.0.1:18765)
-# Без внешних зависимостей. Отдаёт GET /fft в формате {"s":0|1,"v":[0..255 x32]}
+﻿# <pecofence.type>streamable</pecofence.type>
+# M3 Dot Visualizer — Windows WASAPI Loopback HTTP Bridge (127.0.0.1:18765)
+# Без внешних зависимостей. Работает и как standalone (start-bridge.vbs/.bat), и как streamable-скрипт PecoFence.
 
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = 'Stop'
 
 $csharp = @'
@@ -575,9 +577,15 @@ namespace M3AudioBridge
             }
             catch (SocketException)
             {
-                // Port already in use (bridge already running)
+                Console.WriteLine("~~~");
+                Console.WriteLine("● Audio Bridge :18765 (already running) | color=green");
+                Console.Out.Flush();
                 return;
             }
+
+            Console.WriteLine("~~~");
+            Console.WriteLine("● Audio Bridge :18765 | color=green");
+            Console.Out.Flush();
 
             Thread audioThread = new Thread(AudioLoop);
             audioThread.IsBackground = true;
